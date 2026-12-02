@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meron &amp; Yonatan — Wedding Invitation</title>
+<meta name="description" content="Meron and Yonatan invite you to their wedding celebration — Saturday, January 23, 2027, Addis Ababa.">
+<meta name="theme-color" content="#141312">
+<meta property="og:title" content="Meron &amp; Yonatan — Wedding Invitation">
+<meta property="og:description" content="Saturday, January 23, 2027 · Addis Ababa">
+<meta property="og:image" content="assets/img/closing-1024.webp">
+<link rel="icon" href="assets/favicon.svg">
+
+<!-- The closed envelope is the first thing on screen: fetch it first -->
+<link rel="preload" as="image" href="assets/img/envelope-768.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/envelope-1024.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/seal.webp" fetchpriority="high">
+
+<!-- Latin display fonts load without blocking the first paint -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=Mrs+Saint+Delafield&amp;display=swap" media="all" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=Mrs+Saint+Delafield&amp;display=swap"></noscript>
+
+<style>
+/* Amharic fonts: subset to only the characters this page uses (see tools/build_assets.py) */
+@font-face{font-family:'GeezFutura';src:url(assets/fonts/geezfutura-book.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bela Hidase';src:url(assets/fonts/belahidase-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Bela Hidase';src:url(assets/fonts/belahidase-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Bela Hidase';src:url(assets/fonts/belahidase-extrabold.woff2) format('woff2');font-weight:800;font-display:swap}
+
+:root{--ink:#1a1917;--ink-2:#26231f;--ink-3:#3a352e;--gold:#c9a35a;--paper:#141312}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--ink)}
+.script{font-family:'Mrs Saint Delafield','Brush Script MT',cursive;font-weight:400}
+.serif{font-family:'Bodoni Moda','Didot','Bodoni MT',Georgia,serif;font-weight:400}
+
+/* ---------- language switch ---------- */
+.am{display:none}
+.is-am .en{display:none}
+.is-am .am{display:revert}
+.lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:50;display:flex;padding:4px;gap:2px;border-radius:999px;background:rgba(18,16,14,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(214,180,110,.35)}
+.lang button{min-width:52px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#efe6d2;cursor:pointer;font-size:14px;letter-spacing:.08em;transition:background .25s,color .25s}
+.lang .l-en{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+.lang .l-am{font-family:'Bela Hidase','Noto Sans Ethiopic','Nyala',sans-serif;font-weight:700;letter-spacing:0;font-size:15px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#1a1408}
+.lang button:focus-visible{outline:2px solid #f4e3b8;outline-offset:2px}
+
+/* ---------- Amharic typography: Bela Hidase for main lines, GeezFutura for running text ---------- */
+.is-am{font-family:'GeezFutura','Noto Sans Ethiopic','Nyala',sans-serif}
+.is-am .names,.is-am .lockup h2,.is-am .ev-time,.is-am .ev-name,.is-am .det-h,.is-am .big,.is-am .by,.is-am .save,.is-am .sign,.is-am .month,.is-am .year,.is-am .day,.is-am .t-am,.is-am .please,.is-am .sent-h{font-family:'Bela Hidase','Noto Sans Ethiopic','Nyala',sans-serif;letter-spacing:0;text-transform:none}
+.is-am .small,.is-am .side,.is-am .ev-addr,.is-am .tap,.is-am .btn,.is-am .foot,.is-am .cue,.is-am .lbl,.is-am .again{font-family:'GeezFutura','Noto Sans Ethiopic','Nyala',sans-serif;letter-spacing:.02em;text-transform:none}
+.is-am .det p{line-height:1.75;font-size:clamp(15px,2.2vw,17px)}
+.is-am .small{font-size:15px;line-height:1.7}
+.is-am .names{font-weight:800;font-size:clamp(34px,7.4vw,58px);letter-spacing:.01em;margin:16px 0 12px}
+.is-am .names .amp{font-weight:400;font-size:.62em;padding:0 .18em;vertical-align:.12em}
+.is-am .side{font-size:15px}
+.is-am .month{font-weight:700;font-size:26px}
+.is-am .day{font-weight:800;font-size:66px}
+.is-am .year{font-weight:700;font-size:20px}
+.is-am .lockup{padding-top:0;margin-bottom:48px}
+.is-am .lockup h2{top:0;font-weight:800;font-size:clamp(36px,8vw,56px);line-height:1.2}
+.is-am .kicker{display:block;font-family:'GeezFutura','Noto Sans Ethiopic',sans-serif;font-weight:400;font-size:15px;letter-spacing:.04em;margin-bottom:6px;color:#4a443c}
+.is-am .ev-time{font-weight:700;font-size:clamp(17px,3.2vw,22px)}
+.is-am .ev-time small{display:block;font-family:'GeezFutura','Noto Sans Ethiopic',sans-serif;font-weight:400;font-size:12px;letter-spacing:.02em;margin-bottom:3px;color:#4a443c}
+.is-am .ev-name{font-weight:700;font-size:clamp(15px,2.8vw,19px);line-height:1.35}
+.is-am .ev-addr{font-size:13px;font-weight:400}
+.is-am .det-h{font-weight:800;font-size:clamp(22px,4.2vw,30px)}
+.is-am .please{font-weight:400;font-size:clamp(26px,5.6vw,36px);text-align:center;margin:0 0 14px;color:var(--ink-3)}
+.is-am .rsvp .big{font-weight:800;font-size:clamp(48px,13vw,96px);line-height:1.12}
+.is-am .by{font-weight:700;font-size:clamp(22px,4.6vw,30px)}
+.is-am .t-am{font-weight:700;font-size:clamp(26px,5.6vw,34px);line-height:1.2}
+.is-am .btn{font-size:15px}
+.is-am .lbl{font-size:15px}
+.is-am .choice > span{font-size:16px}
+.is-am .sent-h{font-weight:800;font-size:30px}
+.is-am .sent p{font-size:17px;line-height:1.7}
+.is-am .save{font-weight:800;font-size:clamp(84px,21vw,170px);line-height:1.05}
+.is-am .save-2{font-weight:700;font-size:clamp(40px,10vw,76px)}
+.is-am .sign{font-weight:700;font-size:clamp(30px,6.4vw,46px);margin-top:10px}
+.is-am .foot{font-size:15px}
+.is-am .tap{font-size:16px}
+
+/* ---------- layout ---------- */
+.sec{position:relative;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.veil{position:absolute;inset:0;z-index:-1}
+.col{width:100%;max-width:600px;margin:0 auto;padding:0 24px}
+
+/* ---------- envelope: fills the screen, opens sideways in two pieces ---------- */
+.env{position:absolute;inset:0;z-index:5;cursor:pointer}
+.env.is-open{pointer-events:none}
+.env.is-gone{display:none}
+.piece,.whole{position:absolute;inset:0}
+.piece{will-change:transform}
+.piece > div{position:absolute;inset:0}
+.whole{z-index:3}
+.is-open .whole{visibility:hidden}
+.paper{background:var(--paper) url(assets/img/envelope-768.webp) 0 0/100% 100% no-repeat}
+@media (min-width:768px){.paper{background-image:url(assets/img/envelope-1024.webp)}}
+.p-left{z-index:1;transition:transform 1.5s cubic-bezier(.66,0,.24,1) .15s}
+.p-left .base{clip-path:polygon(0 0,100% 0,100% 18%,50% 56%,100% 87%,100% 100%,0 100%)}
+.p-right{z-index:2;transition:transform 1.9s cubic-bezier(.62,0,.3,1) .15s}
+.p-right .base{clip-path:polygon(100% 18%,50% 56%,100% 87%)}
+.is-open .p-left{filter:drop-shadow(6px 0 10px rgba(0,0,0,.55));transform:translateX(-105%)}
+.is-open .p-right{filter:drop-shadow(-6px 0 10px rgba(0,0,0,.6))}
+.is-open .p-right,.is-open .seal-ride{transform:translateX(105%)}
+.seal-ride{position:absolute;inset:0;z-index:4;pointer-events:none;transition:transform 1.9s cubic-bezier(.62,0,.3,1) .15s}
+.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;border-radius:50%}
+.seal:focus-visible{outline:2px solid #f4e3b8;outline-offset:8px}
+.wax{width:clamp(84px,24vw,116px);height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65));transition:transform .35s ease}
+.seal:hover .wax{transform:scale(1.05) rotate(-4deg)}
+.seal:active .wax{transform:scale(.95)}
+.pulse{position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(214,180,110,.55);animation:pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.tap{position:absolute;left:50%;top:calc(56% + 84px);transform:translateX(-50%);z-index:4;color:var(--gold);font-size:13px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .4s ease}
+.is-open .tap{opacity:0}
+
+/* ---------- hero ---------- */
+.hero{min-height:54rem;display:flex;flex-direction:column;color:#fff;background:#2a2118}
+.hero .bg{object-position:50% 70%;transform:scale(1.14);transition:transform 3.2s cubic-bezier(.3,0,.2,1) .2s}
+.page-open .hero .bg{transform:scale(1)}
+.hero .veil{background:linear-gradient(180deg,rgba(28,16,6,.5) 0%,rgba(28,16,6,.28) 40%,rgba(28,16,6,0) 62%,rgba(28,16,6,.25) 100%)}
+.hero-copy{text-align:center;padding-top:76px;text-shadow:0 1px 12px rgba(40,20,5,.35);opacity:0;transform:translateY(24px);transition:opacity 1.2s ease 1.2s,transform 1.2s ease 1.2s}
+.page-open .hero-copy{opacity:1;transform:none}
+.small{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;line-height:1.6;margin:0}
+.names{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:clamp(30px,6.2vw,52px);letter-spacing:.06em;margin:14px 0 4px;line-height:1.1;text-transform:uppercase}
+.names .script{text-transform:none;font-size:1.25em;letter-spacing:0;padding:0 .12em;vertical-align:-.08em}
+.date{margin:28px auto 0;max-width:420px}
+.date-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px}
+.side{border-top:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.85);padding:8px 0;font-size:14px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.day{font-family:'Bodoni Moda',Georgia,serif;font-size:64px;line-height:1}
+.month,.year{font-family:'Bodoni Moda',Georgia,serif;font-size:22px;letter-spacing:.2em}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+
+/* ---------- section title lockup ---------- */
+.lockup{position:relative;text-align:center;padding-top:44px;margin-bottom:56px}
+.lockup .script{position:absolute;left:50%;top:0;transform:translateX(-128%);font-size:clamp(84px,16vw,120px);line-height:1;color:var(--ink)}
+.lockup h2{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:clamp(40px,8.6vw,64px);letter-spacing:.04em;line-height:1;position:relative;top:36px}
+
+/* ---------- program ---------- */
+.program{padding:88px 0 110px}
+.program .veil{background:rgba(247,244,239,.84)}
+.tl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);row-gap:30px}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink);transform:translateX(-.5px)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--ink);justify-self:center;margin-top:20px;position:relative;z-index:1}
+.ev{padding-top:4px}
+.ev-l{text-align:right}
+.ev-time{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(20px,3.6vw,26px);line-height:1;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.ev-l .ev-time{margin-right:-22px;padding-right:22px}
+.ev-r .ev-time{margin-left:-22px;padding-left:22px}
+.ev-name{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(15px,2.6vw,19px);letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+.ev-addr{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.4;color:var(--ink-3);margin:0}
+.ic{display:flex;align-items:flex-start;padding-top:8px}
+.ic-l{justify-content:flex-end}
+.ic svg{width:44px;height:44px}
+
+/* ---------- details ---------- */
+.details{padding:88px 0 110px}
+.details .bg{object-position:70% 50%}
+.details .veil{background:rgba(244,241,236,.82)}
+.det{border-right:1px solid var(--ink);padding-right:28px;margin-right:6px;display:flex;flex-direction:column;gap:52px;text-align:right}
+.det-h{position:relative;font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:clamp(20px,3.8vw,28px);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px 30%;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.det-h::after{content:'';position:absolute;right:-36px;bottom:-8px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.det p{margin:0;font-size:clamp(17px,2.4vw,19px);line-height:1.5;color:var(--ink-2)}
+
+/* ---------- rsvp ---------- */
+.rsvp{min-height:52rem;display:flex;align-items:center;padding:80px 0}
+.rsvp .veil{background:rgba(250,248,244,.62)}
+.rsvp-in{text-align:center}
+.please{font-size:clamp(64px,13vw,96px);line-height:1;text-align:left;margin:0 0 -10px}
+.big{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:clamp(110px,26vw,190px);line-height:.92;margin:0;letter-spacing:.02em}
+.by{font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(26px,5.4vw,38px);letter-spacing:.06em;margin:22px 0 4px}
+.form{max-width:440px;margin:30px auto 0;text-align:left;display:flex;flex-direction:column;gap:22px}
+.form[hidden],.sent[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:7px;margin:0;border:0;padding:0;min-width:0}
+.field legend{padding:0;margin-bottom:7px}
+.lbl{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.field input[type=text],.field input[type=tel]{font:inherit;font-size:19px;color:var(--ink);background:rgba(255,255,255,.6);border:1px solid rgba(26,25,23,.4);border-radius:2px;min-height:52px;padding:0 14px;width:100%;-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:#7a7266}
+.field input:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
+.choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.choice{position:relative;cursor:pointer;display:block}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choice > span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 10px;border:1px solid rgba(26,25,23,.4);background:rgba(255,255,255,.5);font-size:18px;line-height:1.2;transition:background .2s,color .2s}
+.choice input:checked + span{background:var(--ink);color:#f7f4ef;border-color:var(--ink)}
+.choice input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:4px;padding:0 30px;border:1px solid var(--ink);background:var(--ink);color:#f7f4ef;font:inherit;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .3s}
+.btn:hover{background:#3a332a}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sent{max-width:440px;margin:30px auto 0;padding:34px 24px 22px;border:1px solid rgba(26,25,23,.3);background:rgba(255,255,255,.62);outline:none}
+.sent-h{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15;margin:0 0 10px}
+.sent p{margin:0;font-size:19px;line-height:1.5;color:var(--ink-2)}
+.again{margin-top:12px;min-height:44px;padding:0 8px;background:none;border:0;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.thanks{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.thanks .ln{height:1px;width:60px;background:var(--ink)}
+.thanks .script{font-size:clamp(46px,9vw,60px);line-height:1}
+
+/* ---------- closing ---------- */
+.closing{min-height:54rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-align:center}
+.closing .bg{object-position:50% 40%}
+.closing .veil{background:linear-gradient(180deg,rgba(15,10,5,0) 35%,rgba(15,10,5,.62) 100%)}
+.save{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;line-height:.9;margin:0;font-size:clamp(96px,24vw,190px)}
+.save-2{color:rgba(255,255,255,.62)}
+.sign{font-size:clamp(48px,10vw,72px);line-height:1.2;margin:6px 0 0}
+.foot{padding:36px 0 max(34px,env(safe-area-inset-bottom));font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+
+/* ---------- responsive ---------- */
+@media (max-width:600px){.hero{min-height:100vh;min-height:100svh}}
+@media (max-width:480px){
+  .tl{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+  .ev-l .ev-time{margin-right:-15px;padding-right:15px}
+  .ev-r .ev-time{margin-left:-15px;padding-left:15px}
+  .ic svg{width:36px;height:36px}
+  .ev-addr{font-size:11px;letter-spacing:.1em}
+  .det-h{margin-left:12%}
+  .side{font-size:12px;letter-spacing:.16em}
+  .day{font-size:54px}
+  .is-am .side{font-size:13px}
+  .is-am .day{font-size:56px}
+  .is-am .ev-addr{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .piece,.seal-ride,.hero-copy,.hero .bg{transition-duration:.01s;transition-delay:0s}
+  .pulse{animation:none}
+}
+</style>
+<style data-styled="active" data-styled-version="5.3.9">.dWTrLf{visibility:hidden;}.igvzJt{font-family:roboto;font-weight:100;}.igvzJr{font-family:roboto;font-weight:300;}.igvzJo{font-family:roboto;font-weight:400;}.igvzJp{font-family:roboto;font-weight:500;}.igvzJn{font-family:roboto;font-weight:700;}.igvzJl{font-family:roboto;font-weight:900;}.uAvZv{font-family:rebond;font-weight:400;}.uAvZu{font-family:rebond;font-weight:500;}.uAvZx{font-family:rebond;font-weight:600;}.uAvZw{font-family:rebond;font-weight:700;}</style></head>
+<body __processed_0520414a-6edb-4c00-9d69-8608d26bca54__="true" bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWllZ29tY29uIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJlbmFibGVkIiwiRkFDRUJPT0siOiJlbmFibGVkIiwiVFdJVFRFUiI6ImVuYWJsZWQiLCJSRURESVQiOiJlbmFibGVkIiwiUElOVEVSRVNUIjoiZW5hYmxlZCIsIklOU1RBR1JBTSI6ImVuYWJsZWQiLCJUSUtUT0siOiJlbmFibGVkIiwiTElOS0VESU4iOiJlbmFibGVkIiwiQ09ORklHIjoiZGlzYWJsZWQifSwidmVyc2lvbiI6IjIuMy4wIiwic2NvcmUiOjIwMzAwMH1d">
+<div id="inv" class="inv is-am">
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" class="l-en" data-lang="en" aria-pressed="false">EN</button>
+  <button type="button" class="l-am" data-lang="am" aria-pressed="true">አማ</button>
+</div>
+
+<main>
+<!-- HERO + ENVELOPE -->
+<section class="sec hero" aria-label="Invitation">
+  <img class="bg" src="assets/img/hero-768.webp" srcset="assets/img/hero-480.webp 480w, assets/img/hero-768.webp 768w, assets/img/hero-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Meron and Yonatan walking toward each other on the lakeshore at sunset" decoding="async">
+  <div class="veil"></div>
+
+  <div class="col hero-copy">
+    <p class="small"><span class="en">Together with their families</span><span class="am">ከቤተሰቦቻቸው ጋር በመሆን</span></p>
+    <h1 class="names"><span class="en">Meron <span class="script">and</span> Yonatan</span><span class="am">ሜሮን <span class="amp">እና</span> ዮናታን</span></h1>
+    <p class="small"><span class="en">Invite you<br>to their wedding celebration</span><span class="am">ወደ ሠርጋቸው በዓል<br>በአክብሮት ይጋብዙዎታል</span></p>
+    <div class="date">
+      <div class="month"><span class="en">JANUARY</span><span class="am">ጥር</span></div>
+      <div class="date-row">
+        <span class="side"><span class="en">Saturday</span><span class="am">ቅዳሜ</span></span>
+        <span class="day"><span class="en">23</span><span class="am">15</span></span>
+        <span class="side"><span class="en">At 10:00 AM</span><span class="am">ከጠዋቱ 4:00</span></span>
+      </div>
+      <div class="year"><span class="en">2027</span><span class="am">2019 ዓ.ም</span></div>
+    </div>
+    <div class="cue">
+      <span><span class="en">Scroll</span><span class="am">ወደ ታች</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </div>
+  </div>
+
+  <div class="env" id="env">
+    <div class="whole paper"></div>
+    <div class="piece p-left"><div class="base paper"></div></div>
+    <div class="piece p-right"><div class="base paper"></div></div>
+    <div class="seal-ride">
+      <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+        <span class="pulse"></span>
+        <img class="wax" src="assets/img/seal.webp" width="240" height="245" alt="">
+      </button>
+    </div>
+    <span class="tap"><span class="en">Tap to open</span><span class="am">ለመክፈት ይንኩ</span></span>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="sec program" aria-labelledby="h-program">
+  <img class="bg" src="assets/img/program-768.webp" srcset="assets/img/program-480.webp 480w, assets/img/program-768.webp 768w, assets/img/program-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+  <div class="veil"></div>
+  <div class="col">
+    <div class="lockup">
+      <span class="script en" aria-hidden="true">The</span>
+      <h2 id="h-program"><span class="en">PROGRAM</span><span class="am"><span class="kicker">የዕለቱ</span>መርሐ ግብር</span></h2>
+    </div>
+
+    <div class="tl">
+      <div class="ev ev-l">
+        <div class="ev-time"><span class="en">10:00 AM</span><span class="am"><small>ከጠዋቱ</small>4:00 ሰዓት</span></div>
+        <p class="ev-name"><span class="en">Church ceremony</span><span class="am">የቤተ ክርስቲያን ሥነ ሥርዓት</span></p>
+        <p class="ev-addr"><span class="en">Holy Trinity Cathedral,<br>Addis Ababa</span><span class="am">ቅድስት ሥላሴ ካቴድራል፣<br>አዲስ አበባ</span></p>
+      </div>
+      <span class="dot"></span>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1917" stroke-width="1.6" aria-hidden="true"><path d="M24 4v8M20 8h8"></path><path d="M14 22l10-10 10 10"></path><path d="M16 20v22h16V20"></path><path d="M21 42v-8a3 3 0 016 0v8"></path><path d="M8 42h32"></path></svg></div>
+
+      <div class="ic ic-l"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1917" stroke-width="1.6" aria-hidden="true"><rect x="6" y="14" width="36" height="24" rx="3"></rect><path d="M17 14l3-5h8l3 5"></path><circle cx="24" cy="26" r="7"></circle><circle cx="24" cy="26" r="3"></circle><path d="M36 19h2"></path></svg></div>
+      <span class="dot"></span>
+      <div class="ev ev-r">
+        <div class="ev-time"><span class="en">1:00 PM</span><span class="am"><small>ከቀኑ</small>7:00 ሰዓት</span></div>
+        <p class="ev-name"><span class="en">Photos</span><span class="am">የፎቶ ፕሮግራም</span></p>
+        <p class="ev-addr"><span class="en">Entoto Park,<br>Addis Ababa</span><span class="am">እንጦጦ ፓርክ፣<br>አዲስ አበባ</span></p>
+      </div>
+
+      <div class="ev ev-l">
+        <div class="ev-time"><span class="en">4:00 PM</span><span class="am"><small>ከቀኑ</small>10:00 ሰዓት</span></div>
+        <p class="ev-name"><span class="en">Coffee ceremony</span><span class="am">የቡና ሥነ ሥርዓት</span></p>
+        <p class="ev-addr"><span class="en">Reception hall,<br>Bole, Addis Ababa</span><span class="am">የግብዣ አዳራሽ፣<br>ቦሌ፣ አዲስ አበባ</span></p>
+      </div>
+      <span class="dot"></span>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1917" stroke-width="1.6" aria-hidden="true"><path d="M20 6h6"></path><path d="M21 6v12"></path><path d="M25 6v12"></path><path d="M21 18c-7 2-11 8-11 14a12 10 0 0024 0c0-6-4-12-11-14"></path><path d="M33 26c4-3 6-8 8-14"></path><path d="M11 30c-4-1-5-6-2-8"></path><path d="M10 44h26"></path></svg></div>
+
+      <div class="ic ic-l"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1917" stroke-width="1.6" aria-hidden="true"><circle cx="24" cy="25" r="11"></circle><circle cx="24" cy="25" r="6"></circle><path d="M6 10v8a3 3 0 006 0v-8"></path><path d="M9 18v22"></path><path d="M40 10c-3 2-4 6-4 12h4v18"></path></svg></div>
+      <span class="dot"></span>
+      <div class="ev ev-r">
+        <div class="ev-time"><span class="en">6:00 PM</span><span class="am"><small>ከምሽቱ</small>12:00 ሰዓት</span></div>
+        <p class="ev-name"><span class="en">Dinner</span><span class="am">የእራት ግብዣ</span></p>
+        <p class="ev-addr"><span class="en">Reception hall,<br>Bole, Addis Ababa</span><span class="am">የግብዣ አዳራሽ፣<br>ቦሌ፣ አዲስ አበባ</span></p>
+      </div>
+
+      <div class="ev ev-l">
+        <div class="ev-time"><span class="en">8:00 PM</span><span class="am"><small>ከምሽቱ</small>2:00 ሰዓት</span></div>
+        <p class="ev-name"><span class="en">Dancing &amp; party</span><span class="am">እስክስታና ጭፈራ</span></p>
+        <p class="ev-addr"><span class="en">Reception hall,<br>Bole, Addis Ababa</span><span class="am">የግብዣ አዳራሽ፣<br>ቦሌ፣ አዲስ አበባ</span></p>
+      </div>
+      <span class="dot"></span>
+      <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#1a1917" stroke-width="1.6" aria-hidden="true"><path d="M18 36V10l20-4v26"></path><circle cx="13" cy="36" r="5"></circle><circle cx="33" cy="32" r="5"></circle><path d="M18 17l20-4"></path></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="sec details" aria-labelledby="h-details">
+  <img class="bg" src="assets/img/details-768.webp" srcset="assets/img/details-480.webp 480w, assets/img/details-768.webp 768w, assets/img/details-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+  <div class="veil"></div>
+  <div class="col">
+    <div class="lockup">
+      <span class="script en" aria-hidden="true">The</span>
+      <h2 id="h-details"><span class="en">DETAILS</span><span class="am"><span class="kicker">ማወቅ ያለብዎት</span>ዝርዝር መረጃ</span></h2>
+    </div>
+    <div class="det">
+      <div>
+        <h3 class="det-h"><span class="en">Dress code</span><span class="am">አለባበስ</span></h3>
+        <p><span class="en">Traditional Ethiopian attire is warmly welcome, or semi-formal wear in white, cream and gold.</span><span class="am">የሀበሻ ቀሚስና ነጠላን ጨምሮ ባህላዊ አልባሳት በደስታ ይጠበቃሉ፤ አለበለዚያም ነጭ፣ ክሬምና ወርቃማ ቀለም ያላቸው ሥርዓታማ አልባሳት።</span></p>
+      </div>
+      <div>
+        <h3 class="det-h"><span class="en">Transportation</span><span class="am">መጓጓዣ</span></h3>
+        <p><span class="en">Shuttles will take guests from the cathedral to the reception in Bole, leaving right after the ceremony.</span><span class="am">ሥነ ሥርዓቱ እንደተጠናቀቀ እንግዶችን ከካቴድራሉ ወደ ቦሌ የግብዣ አዳራሽ የሚያደርሱ የሰርቪስ መኪኖች ተዘጋጅተዋል።</span></p>
+      </div>
+      <div>
+        <h3 class="det-h"><span class="en">Accommodation</span><span class="am">ማረፊያ</span></h3>
+        <p><span class="en">Rooms are reserved at [HOTEL NAME] in Bole, a few minutes from the reception. Mention “Meron &amp; Yonatan’s wedding” for a special rate. To book, call [+251 PHONE].</span><span class="am">ከግብዣው አዳራሽ ጥቂት ደቂቃዎች ርቀት ላይ፣ ቦሌ በሚገኘው [የሆቴል ስም] ክፍሎች ተይዘዋል። ልዩ ዋጋ ለማግኘት ሲይዙ «የሜሮን እና ዮናታን ሠርግ» ብለው ይጥቀሱ። ለመያዝ [+251 ስልክ] ይደውሉ።</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP (sample form: nothing is sent anywhere) -->
+<section class="sec rsvp" aria-labelledby="h-rsvp">
+  <img class="bg" src="assets/img/rsvp-768.webp" srcset="assets/img/rsvp-480.webp 480w, assets/img/rsvp-768.webp 768w, assets/img/rsvp-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
+  <div class="veil"></div>
+  <div class="col rsvp-in">
+    <p class="please"><span class="en script">please</span><span class="am">እባክዎ</span></p>
+    <h2 id="h-rsvp" class="big"><span class="en">RS<br>VP</span><span class="am">መገኘትዎን<br>ያሳውቁን</span></h2>
+    <p class="by"><span class="en">BY JANUARY 9</span><span class="am">እስከ ጥር 1 ቀን 2019 ዓ.ም</span></p>
+
+    <form class="form" id="rsvp-form" novalidate="">
+      <div class="field">
+        <label class="lbl" for="rsvp-name"><span class="en">Full name</span><span class="am">ሙሉ ስም</span></label>
+        <input id="rsvp-name" name="fullname" type="text" autocomplete="name" required="" placeholder="ስምዎን ያስገቡ">
+      </div>
+      <div class="field">
+        <label class="lbl" for="rsvp-phone"><span class="en">Phone number</span><span class="am">ስልክ ቁጥር</span></label>
+        <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required="" pattern="[0-9 +\-]{9,}" placeholder="+251 9XX XXX XXX">
+      </div>
+      <fieldset class="field">
+        <legend class="lbl"><span class="en">Will you attend?</span><span class="am">ይገኛሉ?</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attend" value="yes" required=""><span><span class="en">Joyfully accept</span><span class="am">በደስታ እገኛለሁ</span></span></label>
+          <label class="choice"><input type="radio" name="attend" value="no"><span><span class="en">Regretfully decline</span><span class="am">ይቅርታ፣ አልገኝም</span></span></label>
+        </div>
+      </fieldset>
+      <button class="btn" type="submit"><span class="en">Send reply</span><span class="am">ምላሽ ይላኩ</span></button>
+    </form>
+
+    <div class="sent" id="rsvp-sent" role="status" tabindex="-1" hidden="">
+      <p class="sent-h"><span class="en">Thank you, <span data-guest=""></span>!</span><span class="am">እናመሰግናለን፣ <span data-guest=""></span>!</span></p>
+      <p><span class="en" data-msg-en=""></span><span class="am" data-msg-am=""></span></p>
+      <button class="again" id="rsvp-again" type="button"><span class="en">Change my reply</span><span class="am">ምላሼን ልቀይር</span></button>
+    </div>
+
+    <div class="thanks">
+      <span class="ln"></span>
+      <span class="script en">thank you</span><span class="am t-am">እናመሰግናለን</span>
+      <span class="ln"></span>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="sec closing" aria-label="Save the date">
+  <img class="bg" src="assets/img/closing-768.webp" srcset="assets/img/closing-480.webp 480w, assets/img/closing-768.webp 768w, assets/img/closing-1024.webp 1024w" sizes="100vw" width="1024" height="1536" alt="Meron and Yonatan running hand in hand along the lakeshore at golden hour" loading="lazy" decoding="async">
+  <div class="veil"></div>
+  <div class="col">
+    <p class="save"><span class="en">01·23</span><span class="am">ጥር 15</span></p>
+    <p class="save save-2"><span class="en">2027</span><span class="am">2019 ዓ.ም</span></p>
+    <p class="sign"><span class="en script">Meron &amp; Yonatan</span><span class="am">ሜሮን እና ዮናታን</span></p>
+    <div class="foot"><span class="en">We can’t wait to celebrate with you</span><span class="am">ከእርስዎ ጋር ለማክበር በጉጉት እንጠብቃለን</span></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  var inv = document.getElementById('inv');
+
+  /* ---- envelope ---- */
+  var env = document.getElementById('env');
+  function openEnvelope() {
+    if (env.classList.contains('is-open')) return;
+    env.classList.add('is-open');
+    inv.classList.add('page-open');
+    env.setAttribute('aria-hidden', 'true');
+    // remove it from the page once the pieces have slid away
+    setTimeout(function () { env.classList.add('is-gone'); }, 2300);
+  }
+  env.addEventListener('click', openEnvelope);
+
+  /* ---- language (EN / Amharic), remembered per visitor; ?lang=am also works ---- */
+  var nameInput = document.getElementById('rsvp-name');
+  var langButtons = document.querySelectorAll('.lang button');
+  function setLang(lang) {
+    var am = lang === 'am';
+    inv.classList.toggle('is-am', am);
+    doc.lang = am ? 'am' : 'en';
+    nameInput.placeholder = am ? 'ስምዎን ያስገቡ' : 'Your full name';
+    for (var i = 0; i < langButtons.length; i++) {
+      langButtons[i].setAttribute('aria-pressed', String(langButtons[i].getAttribute('data-lang') === lang));
+    }
+    try { localStorage.setItem('invite-lang', lang); } catch (e) {}
+  }
+  for (var i = 0; i < langButtons.length; i++) {
+    langButtons[i].addEventListener('click', function (e) {
+      e.stopPropagation();
+      setLang(this.getAttribute('data-lang'));
+    });
+  }
+  var startLang = (location.search.match(/[?&]lang=(am|en)/) || [])[1];
+  if (!startLang) { try { startLang = localStorage.getItem('invite-lang'); } catch (e) {} }
+  if (startLang === 'am') setLang('am');
+
+  /* ---- RSVP: sample only, nothing is sent ---- */
+  var form = document.getElementById('rsvp-form');
+  var sent = document.getElementById('rsvp-sent');
+  var MSG = {
+    yes: { en: 'Your reply has been received. We can’t wait to celebrate with you.', am: 'ምላሽዎ ደርሶናል። ከእርስዎ ጋር ለማክበር በጉጉት እንጠብቃለን።' },
+    no:  { en: 'We will miss you, and we are grateful you let us know.', am: 'እንናፍቅዎታለን፤ ስላሳወቁን እናመሰግናለን።' }
+  };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var first = form.fullname.value.trim().split(/\s+/)[0] || '';
+    var attend = form.attend.value === 'no' ? 'no' : 'yes';
+    var g = sent.querySelectorAll('[data-guest]');
+    for (var j = 0; j < g.length; j++) g[j].textContent = first;
+    sent.querySelector('[data-msg-en]').textContent = MSG[attend].en;
+    sent.querySelector('[data-msg-am]').textContent = MSG[attend].am;
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus();
+  });
+  document.getElementById('rsvp-again').addEventListener('click', function () {
+    sent.hidden = true;
+    form.hidden = false;
+    nameInput.focus();
+  });
+})();
+</script>
+
+
+</body></html>
