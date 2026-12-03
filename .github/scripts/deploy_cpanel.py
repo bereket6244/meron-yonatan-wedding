@@ -44,6 +44,29 @@ def request_json(url: str, username: str, token: str, data: bytes | None = None,
     return payload
 
 
+def uapi_succeeded(result: dict) -> bool:
+    if "status" in result:
+        return result.get("status") == 1
+    return result.get("result", {}).get("status") == 1
+
+
+def uapi_errors(result: dict) -> str:
+    errors = result.get("errors")
+    if errors is None:
+        errors = result.get("result", {}).get("errors")
+    return "; ".join(str(error) for error in (errors or []))
+
+
+def file_action(host: str, username: str, token: str,
+                function: str, **parameters: str) -> dict:
+    query = urllib.parse.urlencode(parameters)
+    return request_json(
+        f"https://{host}:2083/execute/Fileman/{function}?{query}",
+        username,
+        token,
+    )
+
+
 def ensure_directory(host: str, username: str, token: str,
                      docroot: str, relative: str) -> None:
     parts = relative.split("/")
@@ -73,7 +96,11 @@ def ensure_directory(host: str, username: str, token: str,
 
 def upload_file(host: str, username: str, token: str, destination: str, path: Path) -> None:
     boundary = f"----codex-{uuid.uuid4().hex}"
-    filename = path.name
+    deployment_id = uuid.uuid4().hex
+    filename = f".{path.name}.deploy-{deployment_id}"
+    temporary_path = f"{destination.rstrip('/')}/{filename}"
+    target_path = f"{destination.rstrip('/')}/{path.name}"
+    backup_path = f"{destination.rstrip('/')}/.{path.name}.backup-{deployment_id}"
     body = bytearray()
 
     def field(name: str, value: str) -> None:
@@ -99,8 +126,58 @@ def upload_file(host: str, username: str, token: str, destination: str, path: Pa
         f"multipart/form-data; boundary={boundary}",
     )
     if result.get("status") != 1:
-        errors = "; ".join(result.get("errors") or [])
-        raise RuntimeError(f"Could not upload {path.relative_to(ROOT)}: {errors or result}")
+        raise RuntimeError(
+            f"Could not upload {path.relative_to(ROOT)}: {uapi_errors(result) or result}"
+        )
+
+    # cPanel refuses to upload over an existing filename. First try to rename
+    # the uploaded temporary file directly. If the target exists, move the old
+    # file aside, swap in the new one, then remove the backup.
+    rename_result = file_action(
+        host, username, token, "rename_file",
+        source=temporary_path,
+        destination=target_path,
+    )
+    if uapi_succeeded(rename_result):
+        return
+
+    backup_result = file_action(
+        host, username, token, "rename_file",
+        source=target_path,
+        destination=backup_path,
+    )
+    if not uapi_succeeded(backup_result):
+        file_action(host, username, token, "delete_file", path=temporary_path)
+        raise RuntimeError(
+            f"Could not replace {path.relative_to(ROOT)}: "
+            f"{uapi_errors(rename_result) or rename_result}"
+        )
+
+    swap_result = file_action(
+        host, username, token, "rename_file",
+        source=temporary_path,
+        destination=target_path,
+    )
+    if not uapi_succeeded(swap_result):
+        file_action(
+            host, username, token, "rename_file",
+            source=backup_path,
+            destination=target_path,
+        )
+        raise RuntimeError(
+            f"Could not activate {path.relative_to(ROOT)}: "
+            f"{uapi_errors(swap_result) or swap_result}"
+        )
+
+    cleanup_result = file_action(
+        host, username, token, "delete_file", path=backup_path
+    )
+    if not uapi_succeeded(cleanup_result):
+        print(
+            f"Warning: deployed {path.relative_to(ROOT)}, but could not remove "
+            f"its temporary backup.",
+            file=sys.stderr,
+        )
 
 
 def main() -> None:
