@@ -109,6 +109,7 @@ def main() -> None:
     token = require_env("CPANEL_API_TOKEN")
     docroot = require_env("CPANEL_DOCUMENT_ROOT").strip("/")
 
+    # The chosen project path may not exist on a fresh cPanel account.
     ensure_directory(host, username, token, f"/home/{username}", docroot)
 
     for directory in DEPLOY_DIRS:

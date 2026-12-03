@@ -1,0 +1,29 @@
+name: Deploy website to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+
+      - name: Deploy static website
+        env:
+          CPANEL_HOST: menaincet.com
+          CPANEL_USERNAME: menainpy
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+          CPANEL_DOCUMENT_ROOT: public_html/meron-yonatan-wedding
+        run: python3 .github/scripts/deploy_cpanel.py
